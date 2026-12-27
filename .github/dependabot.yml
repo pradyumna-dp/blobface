@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions in .github/workflows current.
+  # Gradle and npm are left out on purpose: the toolchain is held back for
+  # consumers, and tools/ must match the upstream release used for fixtures.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
